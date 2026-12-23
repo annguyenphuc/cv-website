@@ -2,9 +2,72 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>cv-website</title>
+    <meta name="theme-color" content="#f8fafc" />
+    <!-- Apply the saved or system theme before first paint. -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var theme =
+            stored === "light" || stored === "dark"
+              ? stored
+              : window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          document.documentElement.setAttribute("data-theme", theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", theme === "dark" ? "#0b1220" : "#f8fafc");
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+        document.documentElement.classList.add("js");
+      })();
+    </script>
+    <title>Nguyễn Phúc An — Software Testing Intern</title>
+    <meta
+      name="description"
+      content="Final-year IT student in Da Nang seeking a Software Testing Intern role. Manual and API test design, test techniques, and SQL."
+    />
+    <meta name="author" content="Nguyễn Phúc An" />
+    <meta property="og:title" content="Nguyễn Phúc An — Software Testing Intern" />
+    <meta
+      property="og:description"
+      content="Final-year IT student in Da Nang seeking a Software Testing Intern role. Manual and API test design, test techniques, and SQL."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Nguyễn Phúc An — Software Testing Intern" />
+    <meta
+      name="twitter:description"
+      content="Final-year IT student in Da Nang seeking a Software Testing Intern role. Manual and API test design, test techniques, and SQL."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Nguyễn Phúc An",
+        "jobTitle": "Software Testing Intern (QA/QC)",
+        "email": "mailto:nguyenphucan101105@gmail.com",
+        "homeLocation": {
+          "@type": "Place",
+          "name": "Da Nang, Vietnam"
+        },
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Technology and Education – The University of Da Nang"
+        },
+        "sameAs": ["https://github.com/annguyenphuc"]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
