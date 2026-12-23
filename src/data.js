@@ -2,7 +2,7 @@
 
 export const profile = {
   name: "Nguyễn Phúc An",
-  title: "Software Testing Intern • Manual Testing • API Testing • SQL",
+  title: "Software Testing Intern",
   location: "Da Nang, Vietnam",
   email: "nguyenphucan101105@gmail.com",
   github: "https://github.com/annguyenphuc",
