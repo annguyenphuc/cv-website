@@ -1,8 +1,12 @@
 import { motion, useInView, useScroll, useSpring, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { sectionTitles, workExperience } from "../data.js";
+import { useLanguage } from "../hooks/useLanguage.js";
+import { translations } from "../i18n/translations.js";
 
 export default function Experience() {
+  const { language } = useLanguage();
+  const t = translations[language];
+  
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
 
@@ -21,11 +25,11 @@ export default function Experience() {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
         >
-          {sectionTitles.experience}
+          {t.sections.experience}
         </motion.h2>
 
         <div className="timeline">
-          {workExperience.map((item) => (
+          {t.workExperience.map((item) => (
             <TimelineItem key={item.company} item={item} />
           ))}
         </div>

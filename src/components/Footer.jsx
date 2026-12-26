@@ -1,8 +1,13 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { footer, profile, sectionTitles, ui } from "../data.js";
+import { profile } from "../data.js";
+import { useLanguage } from "../hooks/useLanguage.js";
+import { translations } from "../i18n/translations.js";
 
 export default function Footer() {
+  const { language } = useLanguage();
+  const t = translations[language];
+  
   const footerRef = useRef(null);
   const isInView = useInView(footerRef, { once: true, margin: "-50px" });
 
@@ -20,9 +25,9 @@ export default function Footer() {
         transition={{ duration: 0.5 }}
       >
         <h2 id="contact-title" className="sr-only">
-          {sectionTitles.contact}
+          {t.sections.contact}
         </h2>
-        <p className="copyright">{footer.note}</p>
+        <p className="copyright">{t.footer.copyright}</p>
         <motion.ul
           className="footer-links"
           variants={{
@@ -62,7 +67,7 @@ export default function Footer() {
               className="footer-link"
               whileHover={{ y: -2 }}
             >
-              {ui.github}
+              {t.ui.github}
               <span className="sr-only"> (opens in new tab)</span>
             </motion.a>
           </motion.li>

@@ -1,9 +1,14 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { activities, activityPhotos, sectionTitles } from "../data.js";
+import { activityPhotos } from "../data.js";
+import { useLanguage } from "../hooks/useLanguage.js";
+import { translations } from "../i18n/translations.js";
 import PhotoGallery from "./PhotoGallery.jsx";
 
 export default function Activities() {
+  const { language } = useLanguage();
+  const t = translations[language];
+  
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
 
@@ -21,7 +26,7 @@ export default function Activities() {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
         >
-          {sectionTitles.activities}
+          {t.sections.activities}
         </motion.h2>
 
         <motion.ul
@@ -37,7 +42,7 @@ export default function Activities() {
             },
           }}
         >
-          {activities.map((item) => (
+          {t.activities.map((item) => (
             <motion.li
               key={item}
               variants={{
@@ -56,7 +61,7 @@ export default function Activities() {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.5 }}
         >
-          <h3 className="gallery-title">Photo highlights</h3>
+          <h3 className="gallery-title">{t.activityGallery.title}</h3>
           <PhotoGallery photos={activityPhotos} />
         </motion.div>
       </div>

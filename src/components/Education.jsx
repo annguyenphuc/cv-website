@@ -1,8 +1,12 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { education, sectionTitles } from "../data.js";
+import { useLanguage } from "../hooks/useLanguage.js";
+import { translations } from "../i18n/translations.js";
 
 export default function Education() {
+  const { language } = useLanguage();
+  const t = translations[language];
+  
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
 
@@ -21,7 +25,7 @@ export default function Education() {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
         >
-          {sectionTitles.education}
+          {t.sections.education}
         </motion.h2>
 
         <motion.article
@@ -30,14 +34,14 @@ export default function Education() {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.3 }}
         >
-          <h3>{education.school}</h3>
-          <p className="edu-program">{education.program}</p>
+          <h3>{t.education.school}</h3>
+          <p className="edu-program">{t.education.program}</p>
           <p className="edu-meta">
-            {education.period}
+            {t.education.period}
             <span aria-hidden="true"> · </span>
-            {education.detail}
+            {t.education.detail}
           </p>
-          <p className="achievement">{education.achievement}</p>
+          <p className="achievement">{t.education.achievement}</p>
         </motion.article>
       </div>
     </section>

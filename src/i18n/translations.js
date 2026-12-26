@@ -107,13 +107,13 @@ export const translations = {
   },
 
   vi: {
-    // Navigation (giữ nguyên format)
+    // Navigation (bỏ dấu /, có dấu tiếng Việt)
     nav: {
-      experience: "/kinh-nghiem",
-      projects: "/du-an",
-      skills: "/ky-nang",
-      education: "/hoc-van",
-      activities: "/hoat-dong",
+      experience: "Kinh nghiệm",
+      projects: "Dự án",
+      skills: "Kỹ năng",
+      education: "Học vấn",
+      activities: "Hoạt động",
     },
 
     // Hero Section
@@ -208,7 +208,7 @@ export const translations = {
     },
 
     // Breadcrumb
-    breadcrumb: "~/ > trang-chu",
+    breadcrumb: "~/ > trang chủ",
   },
 };
 

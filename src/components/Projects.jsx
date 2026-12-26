@@ -1,8 +1,13 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { projects, sectionTitles, ui } from "../data.js";
+import { projects, ui } from "../data.js";
+import { useLanguage } from "../hooks/useLanguage.js";
+import { translations } from "../i18n/translations.js";
 
 export default function Projects() {
+  const { language } = useLanguage();
+  const t = translations[language];
+  
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
 
@@ -21,7 +26,7 @@ export default function Projects() {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
         >
-          {sectionTitles.projects}
+          {t.sections.projects}
         </motion.h2>
 
         <motion.ul
@@ -55,13 +60,16 @@ export default function Projects() {
 }
 
 function ProjectCard({ project }) {
+  const { language } = useLanguage();
+  const t = translations[language];
+  
   return (
     <article className="project-card">
       <div className="project-top">
         <h3>{project.title}</h3>
         <p className="project-period">{project.period}</p>
       </div>
-      <p className="project-role">{project.role}</p>
+      <p className="project-role">{t.projectRole}</p>
       <p className="project-summary">{project.summary}</p>
 
       <motion.ul
@@ -124,7 +132,7 @@ function ProjectCard({ project }) {
         rel="noopener noreferrer"
         whileHover={{ x: 4 }}
       >
-        {ui.viewOnGitHub}
+        {t.ui.viewOnGitHub}
         <span className="link-arrow">→</span>
         <span className="sr-only"> ({project.title}, opens in new tab)</span>
       </motion.a>
