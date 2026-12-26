@@ -1,11 +1,15 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { navigation } from "../data.js";
+import { useLanguage } from "../hooks/useLanguage.js";
 import { useTheme } from "../hooks/useTheme.js";
+import { getTranslation, translations } from "../i18n/translations.js";
 
 export default function HeaderNew({ activeId }) {
   const { theme, toggleTheme } = useTheme();
+  const { language, toggleLanguage } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
+
+  const t = translations[language];
 
   useEffect(() => {
     const handleScroll = () => {
@@ -27,42 +31,64 @@ export default function HeaderNew({ activeId }) {
           <div className="header-logo">PHUC_AN // QC</div>
 
           <nav className="header-nav" aria-label="Primary navigation">
-            {navigation.map((item) => (
+            {Object.keys(t.nav).map((key) => (
               <a
-                key={item.id}
-                href={`#${item.id}`}
-                className={activeId === item.id ? "nav-link active" : "nav-link"}
+                key={key}
+                href={`#${key}`}
+                className={activeId === key ? "nav-link active" : "nav-link"}
               >
-                {item.label}
+                {t.nav[key]}
               </a>
             ))}
           </nav>
 
-          <button
-            type="button"
-            className="theme-switch"
-            onClick={toggleTheme}
-            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-          >
-            <motion.div
-              className="switch-track"
-              animate={{ backgroundColor: theme === "dark" ? "#2a2a2a" : "#e5e5e5" }}
+          <div className="header-controls">
+            {/* Language Toggle */}
+            <button
+              type="button"
+              className="language-switch"
+              onClick={toggleLanguage}
+              aria-label={language === "en" ? "Switch to Vietnamese" : "Chuyển sang tiếng Anh"}
+            >
+              <motion.span
+                key={language}
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 10 }}
+                transition={{ duration: 0.2 }}
+                className="language-label"
+              >
+                {language === "en" ? "EN" : "VI"}
+              </motion.span>
+            </button>
+
+            {/* Theme Toggle */}
+            <button
+              type="button"
+              className="theme-switch"
+              onClick={toggleTheme}
+              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
             >
               <motion.div
-                className="switch-thumb"
-                animate={{ x: theme === "dark" ? 20 : 0 }}
-                transition={{ type: "spring", stiffness: 300, damping: 25 }}
+                className="switch-track"
+                animate={{ backgroundColor: theme === "dark" ? "#2a2a2a" : "#e5e5e5" }}
               >
-                {theme === "dark" ? "🌙" : "☀️"}
+                <motion.div
+                  className="switch-thumb"
+                  animate={{ x: theme === "dark" ? 20 : 0 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 25 }}
+                >
+                  {theme === "dark" ? "🌙" : "☀️"}
+                </motion.div>
               </motion.div>
-            </motion.div>
-          </button>
+            </button>
+          </div>
         </div>
       </motion.header>
 
       <div className="breadcrumb">
         <div className="container-new">
-          <span className="breadcrumb-text">~/ &gt; home</span>
+          <span className="breadcrumb-text">{t.breadcrumb}</span>
         </div>
       </div>
     </>

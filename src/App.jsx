@@ -8,10 +8,19 @@ import HeroNew from "./components/HeroNew.jsx";
 import Projects from "./components/Projects.jsx";
 import ScrollProgress from "./components/ScrollProgress.jsx";
 import SkillsNew from "./components/SkillsNew.jsx";
-import { navigation } from "./data.js";
 import { useActiveSection } from "./hooks/useActiveSection.js";
+import { useLanguage } from "./hooks/useLanguage.js";
+import { translations } from "./i18n/translations.js";
 
 export default function App() {
+  const { language } = useLanguage();
+  const t = translations[language];
+  
+  const navigation = Object.keys(t.nav).map((key) => ({
+    id: key,
+    label: t.nav[key],
+  }));
+  
   const activeId = useActiveSection(navigation);
 
   return (

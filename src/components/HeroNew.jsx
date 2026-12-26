@@ -10,7 +10,9 @@ import {
 import { useEffect, useRef, useState } from "react";
 import { FaGithub } from "react-icons/fa";
 import { HiOutlineMail } from "react-icons/hi";
-import { hero, profile } from "../data.js";
+import { profile } from "../data.js";
+import { useLanguage } from "../hooks/useLanguage.js";
+import { translations } from "../i18n/translations.js";
 
 const orbitIcons = [
   { Icon: Bug, delay: 0, radius: 140, speed: 20 },
@@ -22,6 +24,9 @@ const orbitIcons = [
 ];
 
 export default function HeroNew() {
+  const { language } = useLanguage();
+  const t = translations[language];
+  
   const nameWords = profile.name.split(" ");
   const [isMobile, setIsMobile] = useState(false);
   const [isTouch, setIsTouch] = useState(false);
@@ -58,7 +63,7 @@ export default function HeroNew() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1.2, duration: 0.6 }}
             >
-              {profile.tagline}
+              {t.hero.tagline}
             </motion.p>
           </div>
 
@@ -70,7 +75,7 @@ export default function HeroNew() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
-              {hero.eyebrow}
+              {t.hero.eyebrow}
             </motion.p>
 
             <h1 className="hero-name">
@@ -111,7 +116,7 @@ export default function HeroNew() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1.1, duration: 0.6 }}
             >
-              {hero.intro.map((paragraph, i) => (
+              {t.hero.intro.map((paragraph, i) => (
                 <p key={i}>{paragraph}</p>
               ))}
             </motion.div>
@@ -143,10 +148,10 @@ export default function HeroNew() {
 
               <div className="cta-buttons">
                 <MagneticButton href="#projects" primary>
-                  View Projects
+                  {t.ui.viewProjects}
                 </MagneticButton>
                 <MagneticButton href={profile.cv} download>
-                  Download CV
+                  {t.ui.downloadCv}
                 </MagneticButton>
               </div>
             </motion.div>
@@ -158,7 +163,7 @@ export default function HeroNew() {
               transition={{ delay: 1.6, duration: 0.5 }}
             >
               <span className="availability-dot" />
-              {hero.availability}
+              {t.hero.availability}
             </motion.div>
           </div>
         </div>
