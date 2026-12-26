@@ -6,6 +6,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
 /* CSS Variables */
+/* ============================================
+   LAYOUT VARIABLES
+   ============================================ */
+:root {
+  --max-width: 1280px;
+  --header-height: 64px;
+}
+
 :root {
   /* Colors - Light */
   --bg: #f5f5f5;
@@ -29,7 +37,6 @@
   /* Spacing */
   --max-width: 1280px;
   --header-height: 64px;
-  --breadcrumb-height: 32px;
 }
 
 [data-theme="dark"] {
@@ -77,7 +84,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-height) + var(--breadcrumb-height) + 2rem);
+  scroll-padding-top: calc(var(--header-height) + 2rem);
   overflow-x: hidden;
 }
 
@@ -339,25 +346,6 @@ img {
   font-size: 10px;
 }
 
-.breadcrumb {
-  position: fixed;
-  top: var(--header-height);
-  left: 0;
-  right: 0;
-  z-index: 99;
-  background: var(--bg);
-  border-bottom: 1px solid var(--border);
-  height: var(--breadcrumb-height);
-  display: flex;
-  align-items: center;
-}
-
-.breadcrumb-text {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--text-tertiary);
-}
-
 /* ============================================
    HERO SECTION
    ============================================ */
@@ -365,7 +353,7 @@ img {
 .hero-new {
   position: relative;
   z-index: 1;
-  padding-top: calc(var(--header-height) + var(--breadcrumb-height) + 4rem);
+  padding-top: calc(var(--header-height) + 4rem);
   padding-bottom: 6rem;
   min-height: 100vh;
   display: flex;
@@ -1052,7 +1040,7 @@ img {
   }
   
   .hero-new {
-    padding-top: calc(var(--header-height) + var(--breadcrumb-height) + 2rem);
+    padding-top: calc(var(--header-height) + 2rem);
     padding-bottom: 4rem;
     min-height: auto;
   }

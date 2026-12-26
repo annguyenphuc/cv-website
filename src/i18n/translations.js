@@ -57,6 +57,67 @@ export const translations = {
       techStackLabel: "visual map",
     },
 
+    // Capabilities
+    capabilities: [
+      {
+        id: "test-design",
+        icon: "clipboard-list",
+        title: "Test Design & Techniques",
+        badge: "Core",
+        description:
+          "Designing test cases from requirements, mockups and API specs; raising questions to the BA.",
+        chips: [
+          "Boundary Value Analysis",
+          "Equivalence Partitioning",
+          "Decision Table",
+          "Error Guessing",
+        ],
+      },
+      {
+        id: "manual-testing",
+        icon: "monitor-check",
+        title: "Manual & Functional Testing",
+        badge: "Core",
+        description:
+          "Web, mobile and messaging integration workflows, regression and end-to-end scenarios.",
+        chips: ["GUI", "Functional", "E2E", "Regression"],
+      },
+      {
+        id: "api-testing",
+        icon: "plug",
+        title: "API Testing",
+        badge: "Working",
+        description:
+          "REST API validation, authentication, authorization, status codes and response bodies.",
+        chips: ["Postman", "Validation", "Security basics"],
+      },
+      {
+        id: "bug-reporting",
+        icon: "bug",
+        title: "Bug Reporting & Collaboration",
+        badge: "Working",
+        description:
+          "Logging and verifying bug fixes with developers; reviewing business flows.",
+        chips: ["Bug reporting", "Requirement analysis", "Trello"],
+      },
+      {
+        id: "databases",
+        icon: "database",
+        title: "Databases & Programming",
+        badge: "Working",
+        description: "SQL queries, joins and CRUD to verify data; Java core and OOP.",
+        chips: ["SQL Server", "Java"],
+      },
+      {
+        id: "automation",
+        icon: "bot",
+        title: "Test Automation",
+        badge: "Learning",
+        description: "Building automation fundamentals to complement manual testing.",
+        chips: ["Automation (Basic)"],
+      },
+    ],
+
     // Work Experience
     workExperience: [
       {
@@ -211,6 +272,67 @@ export const translations = {
       techStackTitle: "CÔNG NGHỆ SỬ DỤNG",
       techStackLabel: "sơ đồ trực quan",
     },
+
+    // Capabilities
+    capabilities: [
+      {
+        id: "test-design",
+        icon: "clipboard-list",
+        title: "Test Design & Techniques",
+        badge: "Cốt lõi",
+        description:
+          "Thiết kế test case từ yêu cầu, mockup và API spec; đặt câu hỏi cho BA.",
+        chips: [
+          "Boundary Value Analysis",
+          "Equivalence Partitioning",
+          "Decision Table",
+          "Error Guessing",
+        ],
+      },
+      {
+        id: "manual-testing",
+        icon: "monitor-check",
+        title: "Manual & Functional Testing",
+        badge: "Cốt lõi",
+        description:
+          "Web, mobile và messaging integration workflow, regression và end-to-end scenario.",
+        chips: ["GUI", "Functional", "E2E", "Regression"],
+      },
+      {
+        id: "api-testing",
+        icon: "plug",
+        title: "API Testing",
+        badge: "Thực hành",
+        description:
+          "REST API validation, authentication, authorization, status code và response body.",
+        chips: ["Postman", "Validation", "Security basics"],
+      },
+      {
+        id: "bug-reporting",
+        icon: "bug",
+        title: "Bug Reporting & Collaboration",
+        badge: "Thực hành",
+        description:
+          "Log và verify bug fix với developer; review business flow.",
+        chips: ["Bug reporting", "Requirement analysis", "Trello"],
+      },
+      {
+        id: "databases",
+        icon: "database",
+        title: "Databases & Programming",
+        badge: "Thực hành",
+        description: "SQL query, join và CRUD để verify data; Java core và OOP.",
+        chips: ["SQL Server", "Java"],
+      },
+      {
+        id: "automation",
+        icon: "bot",
+        title: "Test Automation",
+        badge: "Đang học",
+        description: "Xây dựng nền tảng automation để bổ sung Manual Testing.",
+        chips: ["Automation (Basic)"],
+      },
+    ],
 
     // Work Experience
     workExperience: [

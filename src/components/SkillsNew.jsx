@@ -14,7 +14,9 @@ import {
   Square,
 } from "lucide-react";
 import { useRef, useState } from "react";
-import { capabilities, sectionTitles, skillsSubtitle, techStack, toolbox } from "../data.js";
+import { techStack, toolbox } from "../data.js";
+import { useLanguage } from "../hooks/useLanguage.js";
+import { translations } from "../i18n/translations.js";
 
 const iconMap = {
   "clipboard-list": ClipboardList,
@@ -38,6 +40,9 @@ const brandIconMap = {
 
 export default function SkillsNew() {
   const [activeTab, setActiveTab] = useState("capabilities");
+  const { language } = useLanguage();
+  const t = translations[language];
+  
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
 
@@ -50,8 +55,8 @@ export default function SkillsNew() {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
         >
-          <h2 className="section-title">{sectionTitles.skills}</h2>
-          <p className="section-subtitle">{skillsSubtitle}</p>
+          <h2 className="section-title">{t.sections.skills}</h2>
+          <p className="section-subtitle">{t.sections.skillsSubtitle}</p>
         </motion.div>
 
         <motion.div
@@ -76,8 +81,8 @@ export default function SkillsNew() {
                 className={`sidebar-tab ${activeTab === "capabilities" ? "active" : ""}`}
                 onClick={() => setActiveTab("capabilities")}
               >
-                <span className="tab-label">CAPABILITIES</span>
-                <span className="tab-sublabel">Skill map</span>
+                <span className="tab-label">{t.skills.capabilitiesTab}</span>
+                <span className="tab-sublabel">{t.skills.capabilitiesSubtab}</span>
                 {activeTab === "capabilities" && (
                   <motion.div
                     className="tab-indicator"
@@ -90,8 +95,8 @@ export default function SkillsNew() {
                 className={`sidebar-tab ${activeTab === "toolbox" ? "active" : ""}`}
                 onClick={() => setActiveTab("toolbox")}
               >
-                <span className="tab-label">TOOLBOX</span>
-                <span className="tab-sublabel">Workflow tools</span>
+                <span className="tab-label">{t.skills.toolboxTab}</span>
+                <span className="tab-sublabel">{t.skills.toolboxSubtab}</span>
                 {activeTab === "toolbox" && (
                   <motion.div
                     className="tab-indicator"
@@ -106,9 +111,9 @@ export default function SkillsNew() {
             <div className="workspace-main">
               <AnimatePresence mode="wait">
                 {activeTab === "capabilities" ? (
-                  <CapabilitiesTab key="capabilities" />
+                  <CapabilitiesTab key="capabilities" language={language} t={t} />
                 ) : (
-                  <ToolboxTab key="toolbox" />
+                  <ToolboxTab key="toolbox" language={language} t={t} />
                 )}
               </AnimatePresence>
             </div>
@@ -116,8 +121,8 @@ export default function SkillsNew() {
             {/* Right Sidebar */}
             <div className="workspace-tech-stack">
               <div className="tech-stack-header">
-                <span className="tech-stack-title">TECHNOLOGY STACK</span>
-                <span className="tech-stack-label">visual map</span>
+                <span className="tech-stack-title">{t.skills.techStackTitle}</span>
+                <span className="tech-stack-label">{t.skills.techStackLabel}</span>
               </div>
               <motion.div
                 className="tech-grid"
@@ -159,7 +164,9 @@ export default function SkillsNew() {
   );
 }
 
-function CapabilitiesTab() {
+function CapabilitiesTab({ language, t }) {
+  const capabilities = t.capabilities;
+  
   return (
     <motion.div
       className="tab-content"
@@ -170,10 +177,10 @@ function CapabilitiesTab() {
     >
       <div className="tab-content-header">
         <h3 className="content-title">
-          <span className="content-number">01</span> Capability map
+          <span className="content-number">01</span> {t.skills.capabilitiesTitle}
         </h3>
         <p className="content-description">
-          Core competencies and working knowledge across testing disciplines
+          {t.skills.capabilitiesDesc}
         </p>
       </div>
 
@@ -229,7 +236,7 @@ function CapabilitiesTab() {
   );
 }
 
-function ToolboxTab() {
+function ToolboxTab({ language, t }) {
   return (
     <motion.div
       className="tab-content"
@@ -240,9 +247,9 @@ function ToolboxTab() {
     >
       <div className="tab-content-header">
         <h3 className="content-title">
-          <span className="content-number">02</span> Workflow tools
+          <span className="content-number">02</span> {t.skills.toolboxTitle}
         </h3>
-        <p className="content-description">Organized by use case and daily workflow</p>
+        <p className="content-description">{t.skills.toolboxDesc}</p>
       </div>
 
       <motion.div
