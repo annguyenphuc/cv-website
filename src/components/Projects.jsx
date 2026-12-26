@@ -1,12 +1,12 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { projects, ui } from "../data.js";
 import { useLanguage } from "../hooks/useLanguage.js";
 import { translations } from "../i18n/translations.js";
 
 export default function Projects() {
   const { language } = useLanguage();
   const t = translations[language];
+  const projects = t.projects;
   
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });

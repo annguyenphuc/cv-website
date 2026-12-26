@@ -4,11 +4,11 @@ export const translations = {
   en: {
     // Navigation
     nav: {
-      experience: "/experience",
-      projects: "/projects",
-      skills: "/skills",
-      education: "/education",
-      activities: "/activities",
+      experience: "experience",
+      projects: "projects",
+      skills: "skills",
+      education: "education",
+      activities: "activities",
     },
 
     // Hero Section
@@ -74,6 +74,56 @@ export const translations = {
 
     // Projects
     projectRole: "Independent QA/QC Tester",
+    projects: [
+      {
+        title: "ShopNova Mobile App Testing (E-Commerce)",
+        period: "Dec 2026",
+        summary:
+          "Designed manual test cases for a mobile shopping app covering Login, Home Search, Product Detail, Checkout and Order Tracking.",
+        bullets: [
+          "GUI, functional and database test cases, plus end-to-end scenarios from login to order tracking, including guest and multi-payment flows.",
+          "Applied Boundary Value Analysis, Equivalence Partitioning and Error Guessing to login security, voucher and payment handling.",
+          "Raised questions about unclear or missing requirements, with suggested answers for the BA.",
+        ],
+        tags: ["Mobile", "E2E", "GUI", "Functional", "SQL"],
+      },
+      {
+        title: "E-Commerce API Testing",
+        period: "Nov 2026 – Dec 2026",
+        summary:
+          "Designed a manual test suite for the REST APIs of an online shopping system, based on the API specification.",
+        bullets: [
+          "API test cases for validation, authentication, authorization and security, each with expected status code and response body.",
+          "Security checks: invalid/expired tokens, role-based access, privilege escalation, basic SQL injection and XSS.",
+          "Business-logic cases: stock checking, order cancellation, payment webhook signature and duplicate callbacks.",
+        ],
+        tags: ["REST API", "Postman-style", "Security", "Validation"],
+      },
+      {
+        title: "FA Management System Testing (Class Management Module)",
+        period: "Nov 2026 – Dec 2026",
+        summary:
+          "Designed manual test cases for the Class Listing and Create/Update Class screens of a web system for managing training classes.",
+        bullets: [
+          "GUI, functional and database test cases, from high-level to detailed.",
+          "Applied Equivalence Partitioning, Boundary Value Analysis and Error Guessing to search, pagination, field validation, file upload and budget calculation.",
+          "Raised questions about unclear or conflicting requirements, with suggested answers for the BA.",
+        ],
+        tags: ["Web", "GUI", "Functional", "SQL"],
+      },
+      {
+        title: "AI Chatbot Testing (E-Commerce)",
+        period: "Sep 2026 – Present",
+        summary:
+          "Manual test suite for an e-commerce AI chatbot to evaluate NLP behavior, conversation flows and system robustness.",
+        bullets: [
+          "Black-box techniques (Boundary Value Analysis, Error Guessing) for input validation and unexpected behavior.",
+          "Evaluated slot filling, context retention (multi-turn) and multi-intent extraction.",
+          "Edge cases: basic XSS payloads, regional dialects and synonyms.",
+        ],
+        tags: ["AI Chatbot", "NLP", "Black-box"],
+      },
+    ],
 
     // Education
     education: {
@@ -103,7 +153,7 @@ export const translations = {
     },
 
     // Breadcrumb
-    breadcrumb: "~/ > home",
+    breadcrumb: "~/",
   },
 
   vi: {
@@ -179,6 +229,56 @@ export const translations = {
 
     // Projects
     projectRole: "Independent QA/QC Tester",
+    projects: [
+      {
+        title: "ShopNova Mobile App Testing (E-Commerce)",
+        period: "Tháng 12/2026",
+        summary:
+          "Thiết kế test case thủ công cho ứng dụng mua sắm mobile bao gồm Đăng nhập, Tìm kiếm Trang chủ, Chi tiết Sản phẩm, Thanh toán và Theo dõi Đơn hàng.",
+        bullets: [
+          "GUI, functional và database test case, cộng với các kịch bản end-to-end từ đăng nhập đến theo dõi đơn hàng, bao gồm guest và multi-payment flow.",
+          "Áp dụng Boundary Value Analysis, Equivalence Partitioning và Error Guessing cho login security, voucher và payment handling.",
+          "Đặt câu hỏi về các yêu cầu chưa rõ hoặc thiếu, với câu trả lời đề xuất cho BA.",
+        ],
+        tags: ["Mobile", "E2E", "GUI", "Functional", "SQL"],
+      },
+      {
+        title: "E-Commerce API Testing",
+        period: "Tháng 11/2026 – Tháng 12/2026",
+        summary:
+          "Thiết kế bộ test suite thủ công cho REST API của hệ thống mua sắm online, dựa trên API specification.",
+        bullets: [
+          "API test case cho validation, authentication, authorization và security, mỗi case có expected status code và response body.",
+          "Security check: invalid/expired token, role-based access, privilege escalation, basic SQL injection và XSS.",
+          "Business-logic case: stock checking, order cancellation, payment webhook signature và duplicate callback.",
+        ],
+        tags: ["REST API", "Postman-style", "Security", "Validation"],
+      },
+      {
+        title: "FA Management System Testing (Class Management Module)",
+        period: "Tháng 11/2026 – Tháng 12/2026",
+        summary:
+          "Thiết kế test case thủ công cho màn hình Class Listing và Create/Update Class của hệ thống web quản lý lớp đào tạo.",
+        bullets: [
+          "GUI, functional và database test case, từ high-level đến chi tiết.",
+          "Áp dụng Equivalence Partitioning, Boundary Value Analysis và Error Guessing cho search, pagination, field validation, file upload và budget calculation.",
+          "Đặt câu hỏi về các yêu cầu chưa rõ hoặc mâu thuẫn, với câu trả lời đề xuất cho BA.",
+        ],
+        tags: ["Web", "GUI", "Functional", "SQL"],
+      },
+      {
+        title: "AI Chatbot Testing (E-Commerce)",
+        period: "Tháng 9/2026 – Hiện tại",
+        summary:
+          "Test suite thủ công cho AI chatbot e-commerce để đánh giá NLP behavior, conversation flow và system robustness.",
+        bullets: [
+          "Black-box technique (Boundary Value Analysis, Error Guessing) cho input validation và unexpected behavior.",
+          "Đánh giá slot filling, context retention (multi-turn) và multi-intent extraction.",
+          "Edge case: basic XSS payload, regional dialect và synonym.",
+        ],
+        tags: ["AI Chatbot", "NLP", "Black-box"],
+      },
+    ],
 
     // Education
     education: {
