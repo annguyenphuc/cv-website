@@ -39,6 +39,7 @@ export default function Experience() {
 }
 
 function TimelineItem({ item }) {
+  const { language } = useLanguage();
   const itemRef = useRef(null);
   const lineRef = useRef(null);
   const isInView = useInView(itemRef, { once: true, margin: "-50px" });
@@ -99,6 +100,7 @@ function TimelineItem({ item }) {
         <p className="exp-role">{item.role}</p>
 
         <motion.ul
+          key={`exp-bullets-${language}`}
           className="exp-bullets"
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
@@ -125,6 +127,7 @@ function TimelineItem({ item }) {
         </motion.ul>
 
         <motion.ul
+          key={`exp-tags-${language}`}
           className="tags"
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}

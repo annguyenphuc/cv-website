@@ -30,6 +30,7 @@ export default function Projects() {
         </motion.h2>
 
         <motion.ul
+          key={`projects-${language}`}
           className="project-list"
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
@@ -73,6 +74,7 @@ function ProjectCard({ project }) {
       <p className="project-summary">{project.summary}</p>
 
       <motion.ul
+        key={`bullets-${language}`}
         className="project-points"
         initial="hidden"
         whileInView="visible"
@@ -99,6 +101,7 @@ function ProjectCard({ project }) {
       </motion.ul>
 
       <motion.ul
+        key={`tags-${language}`}
         className="tags"
         initial="hidden"
         whileInView="visible"

@@ -30,6 +30,7 @@ export default function Activities() {
         </motion.h2>
 
         <motion.ul
+          key={`activities-${language}`}
           className="activity-list"
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
