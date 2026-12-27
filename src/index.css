@@ -423,6 +423,8 @@ img {
   top: 50%;
   --orbit-radius: 140px;
   --orbit-speed: 20s;
+  /* Set initial position at orbit radius immediately */
+  transform: translate(-50%, -50%) rotate(0deg) translateX(var(--orbit-radius)) rotate(0deg);
   animation: orbit var(--orbit-speed) linear infinite;
 }
 
