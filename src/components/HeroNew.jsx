@@ -15,12 +15,12 @@ import { useLanguage } from "../contexts/LanguageContext.jsx";
 import { translations } from "../i18n/translations.js";
 
 const orbitIcons = [
-  { Icon: Bug, delay: 0, radius: 140, speed: 20 },
-  { Icon: CheckCircle, delay: 3.3, radius: 155, speed: 25 },
-  { Icon: Terminal, delay: 6.6, radius: 145, speed: 22 },
-  { Icon: Plug, delay: 10, radius: 160, speed: 27 },
-  { Icon: Database, delay: 13.3, radius: 150, speed: 24 },
-  { Icon: ListChecks, delay: 16.6, radius: 135, speed: 21 },
+  { Icon: Bug, delay: 0, radius: 180, speed: 20 },
+  { Icon: CheckCircle, delay: 3.3, radius: 195, speed: 25 },
+  { Icon: Terminal, delay: 6.6, radius: 185, speed: 22 },
+  { Icon: Plug, delay: 10, radius: 200, speed: 27 },
+  { Icon: Database, delay: 13.3, radius: 190, speed: 24 },
+  { Icon: ListChecks, delay: 16.6, radius: 175, speed: 21 },
 ];
 
 export default function HeroNew() {

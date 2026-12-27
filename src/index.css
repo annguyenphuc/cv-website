@@ -398,7 +398,7 @@ img {
 
 .orbit-ring {
   position: absolute;
-  inset: -16px;
+  inset: -40px;
   border: 2px solid var(--border);
   border-radius: 50%;
   pointer-events: none;
@@ -406,7 +406,7 @@ img {
 
 .orbit-ring-dash {
   position: absolute;
-  inset: -24px;
+  inset: -50px;
   border: 2px dashed var(--border);
   border-radius: 50%;
   pointer-events: none;
