@@ -424,11 +424,15 @@ img {
   --orbit-radius: 140px;
   --orbit-speed: 20s;
   animation: orbit var(--orbit-speed) linear infinite;
-  transform-origin: 0 0;
 }
 
 @keyframes orbit {
-  to { transform: translate(-50%, -50%) rotate(360deg) translateX(var(--orbit-radius)) rotate(-360deg); }
+  from { 
+    transform: translate(-50%, -50%) rotate(0deg) translateX(var(--orbit-radius)) rotate(0deg); 
+  }
+  to { 
+    transform: translate(-50%, -50%) rotate(360deg) translateX(var(--orbit-radius)) rotate(-360deg); 
+  }
 }
 
 .orbit-icon-inner {
