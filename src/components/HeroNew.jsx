@@ -15,12 +15,12 @@ import { useLanguage } from "../contexts/LanguageContext.jsx";
 import { translations } from "../i18n/translations.js";
 
 const orbitIcons = [
-  { Icon: Bug, delay: 0, radius: 180, speed: 20 },
-  { Icon: CheckCircle, delay: 3.3, radius: 195, speed: 25 },
-  { Icon: Terminal, delay: 6.6, radius: 185, speed: 22 },
-  { Icon: Plug, delay: 10, radius: 200, speed: 27 },
-  { Icon: Database, delay: 13.3, radius: 190, speed: 24 },
-  { Icon: ListChecks, delay: 16.6, radius: 175, speed: 21 },
+  { Icon: Bug, startAngle: 0, radius: 160, speed: 20 },
+  { Icon: CheckCircle, startAngle: 60, radius: 160, speed: 20 },
+  { Icon: Terminal, startAngle: 120, radius: 160, speed: 20 },
+  { Icon: Plug, startAngle: 180, radius: 160, speed: 20 },
+  { Icon: Database, startAngle: 240, radius: 160, speed: 20 },
+  { Icon: ListChecks, startAngle: 300, radius: 160, speed: 20 },
 ];
 
 export default function HeroNew() {
@@ -231,17 +231,17 @@ function PortraitWithTilt({ isTouch, isMobile }) {
           loading="eager"
         />
 
-        {orbitIcons.map(({ Icon, delay, radius, speed }, i) => (
+        {orbitIcons.map(({ Icon, startAngle, radius, speed }, i) => (
           <motion.div
             key={i}
             className="orbit-icon"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.8 + delay / 10, duration: 0.5 }}
+            transition={{ delay: 0.8 + i * 0.1, duration: 0.5 }}
             style={{
               "--orbit-radius": `${radius}px`,
               "--orbit-speed": `${speed}s`,
-              animationDelay: `${delay}s`,
+              "--start-angle": `${startAngle}deg`,
             }}
           >
             <div className="orbit-icon-inner">
