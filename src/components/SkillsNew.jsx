@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { useRef, useState } from "react";
 import { techStack, toolbox } from "../data.js";
-import { useLanguage } from "../hooks/useLanguage.js";
+import { useLanguage } from "../contexts/LanguageContext.jsx";
 import { translations } from "../i18n/translations.js";
 
 const iconMap = {

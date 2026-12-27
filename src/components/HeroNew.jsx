@@ -11,7 +11,7 @@ import { useEffect, useRef, useState } from "react";
 import { FaGithub } from "react-icons/fa";
 import { HiOutlineMail } from "react-icons/hi";
 import { profile } from "../data.js";
-import { useLanguage } from "../hooks/useLanguage.js";
+import { useLanguage } from "../contexts/LanguageContext.jsx";
 import { translations } from "../i18n/translations.js";
 
 const orbitIcons = [

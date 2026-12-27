@@ -8,8 +8,8 @@ import HeroNew from "./components/HeroNew.jsx";
 import Projects from "./components/Projects.jsx";
 import ScrollProgress from "./components/ScrollProgress.jsx";
 import SkillsNew from "./components/SkillsNew.jsx";
+import { useLanguage } from "./contexts/LanguageContext.jsx";
 import { useActiveSection } from "./hooks/useActiveSection.js";
-import { useLanguage } from "./hooks/useLanguage.js";
 import { translations } from "./i18n/translations.js";
 
 export default function App() {

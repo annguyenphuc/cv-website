@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { useLanguage } from "../hooks/useLanguage.js";
+import { useLanguage } from "../contexts/LanguageContext.jsx";
 import { useTheme } from "../hooks/useTheme.js";
 import { getTranslation, translations } from "../i18n/translations.js";
 

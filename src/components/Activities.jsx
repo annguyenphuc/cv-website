@@ -1,7 +1,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { activityPhotos } from "../data.js";
-import { useLanguage } from "../hooks/useLanguage.js";
+import { useLanguage } from "../contexts/LanguageContext.jsx";
 import { translations } from "../i18n/translations.js";
 import PhotoGallery from "./PhotoGallery.jsx";
 
